@@ -1427,6 +1427,13 @@ public class GuiManagerScript : MonoBehaviour
 
             ShowEventMessageForPolity(eventMessage, polityFormationEventMessage.PolityId);
         }
+        else if (eventMessage is DominantFactionChangeEventMessage)
+        {
+            DominantFactionChangeEventMessage dominantFactionChangeEventMessage =
+                eventMessage as DominantFactionChangeEventMessage;
+
+            ShowEventMessageForPolity(eventMessage, dominantFactionChangeEventMessage.PolityId);
+        }
         else if (eventMessage is DiscoveryEventMessage)
         {
             DiscoveryEventMessage discoveryEventMessage = eventMessage as DiscoveryEventMessage;

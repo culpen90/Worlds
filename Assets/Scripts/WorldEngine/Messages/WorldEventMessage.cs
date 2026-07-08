@@ -7,6 +7,7 @@ using System.Xml.Serialization;
 public abstract class WorldEventMessage
 {
     public const long FactionSplitEventMessageId = 7;
+    public const long DominantFactionChangeEventMessageId = 8;
 
     [XmlAttribute]
     public long Id;
