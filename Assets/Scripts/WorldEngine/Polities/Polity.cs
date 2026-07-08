@@ -613,6 +613,8 @@ public abstract class Polity : ISynchronizable
         if (DominantFaction == faction)
             return;
 
+        Faction originalDominantFaction = DominantFaction;
+
         if ((DominantFaction != null) && DominantFaction.StillPresent)
         {
             DominantFaction.SetDominant(false);
@@ -623,6 +625,9 @@ public abstract class Polity : ISynchronizable
 
         if (faction.Polity != this)
             throw new System.Exception("Faction is not part of polity");
+
+        bool shouldNotifyDominantFactionChange =
+            ShouldNotifyDominantFactionChange(originalDominantFaction, faction);
 
 //#if DEBUG
 //        if ((Id == "176743860:7489493386076493324") || (Id == "215624940:7812196115215947840"))
@@ -658,6 +663,42 @@ public abstract class Polity : ISynchronizable
         if (!World.PolitiesHaveBeenUpdated)
         {
             World.AddPolityToUpdate(this);
+        }
+
+        if (shouldNotifyDominantFactionChange)
+        {
+            NotifyDominantFactionChange(originalDominantFaction, faction);
+        }
+    }
+
+    private bool ShouldNotifyDominantFactionChange(Faction originalDominantFaction, Faction newDominantFaction)
+    {
+        return (Type == PolityType.Tribe) &&
+            (originalDominantFaction != null) &&
+            (newDominantFaction != null) &&
+            (originalDominantFaction != newDominantFaction) &&
+            (originalDominantFaction.Type == Clan.FactionType) &&
+            (newDominantFaction.Type == Clan.FactionType);
+    }
+
+    private void NotifyDominantFactionChange(Faction originalDominantFaction, Faction newDominantFaction)
+    {
+        DominantFactionChangeEventMessage eventMessage = new DominantFactionChangeEventMessage(
+            this, originalDominantFaction, newDominantFaction, World.CurrentDate);
+
+        AddEventMessage(eventMessage);
+
+        foreach (Faction memberFaction in _factions.Values)
+        {
+            if ((memberFaction.Type == Clan.FactionType) && memberFaction.StillPresent)
+            {
+                if (memberFaction.IsUnderPlayerGuidance)
+                {
+                    World.AddEventMessageToShow(eventMessage);
+                }
+
+                memberFaction.SetStatusChange();
+            }
         }
     }
 
