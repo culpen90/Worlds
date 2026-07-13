@@ -89,3 +89,9 @@ mono_crash.*
 
 
 Builds/
+
+# Native Swift/macOS build products
+.build/
+NativeMac/.build/
+NativeMac/dist/
+*.worlds

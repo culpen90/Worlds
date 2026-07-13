@@ -1,3 +1,31 @@
+Worlds 0.3.4 — native macOS port and legacy Unity reference
+
+
+-- NATIVE MAC APP --
+
+The current macOS game is in `NativeMac/`. It is written in Swift with a
+SwiftUI/AppKit interface, a pure-Swift simulation core, and a Metal renderer.
+It does not embed or require Unity at runtime.
+
+Build and open the signed local app bundle:
+
+    cd NativeMac
+    ./scripts/build-macos.sh
+    open dist/Worlds.app
+
+For development and tests:
+
+    cd NativeMac
+    swift test
+    swift run Worlds
+
+The original Unity implementation remains in `Assets/` as a compatibility and
+behavioral reference for the ongoing source-level migration. Native port
+details and the parity contract are documented in `NativeMac/PORTING.md`.
+
+
+-- LEGACY UNITY README --
+
 Worlds 0.3.2.2 - by Juan Bernardo Tamez Pena (DrTardigrade)
 
 
